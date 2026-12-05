@@ -37,7 +37,7 @@
     <h2 style="margin:0">Live reading</h2>
     <span id="status" class="label sx"><i></i>No data</span>
   </div>
-  <div class="grid">
+  <div class="grid four">
     <div class="card">
       <div class="mute">Vibration (RMS)</div>
       <div class="big" id="vib">-<small> g</small></div>
@@ -47,6 +47,16 @@
       <div class="mute">Motor temperature</div>
       <div class="big" id="tmp">-<small> °C</small></div>
       <div class="mute">Warning 46.0 °C · Danger 51.0 °C</div>
+    </div>
+    <div class="card">
+      <div class="mute">Ambient temperature</div>
+      <div class="big" id="amb">-<small> °C</small></div>
+      <div class="mute">Room air near the machine</div>
+    </div>
+    <div class="card">
+      <div class="mute">Motor temp rise above ambient</div>
+      <div class="big" id="rise">-<small> °C</small></div>
+      <div class="mute">Motor temperature minus ambient</div>
     </div>
   </div>
 </section>
@@ -63,11 +73,13 @@
       </select>
     </label>
   </div>
-  <div class="grid">
+  <div class="grid two">
     <div class="card"><div class="mute">Vibration (g)</div><div class="fig"><svg id="cV"></svg></div></div>
     <div class="card"><div class="mute">Motor temperature (°C)</div><div class="fig"><svg id="cT"></svg></div></div>
+    <div class="card"><div class="mute">Ambient temperature (°C)</div><div class="fig"><svg id="cA"></svg></div></div>
+    <div class="card"><div class="mute">Motor temp rise above ambient (°C)</div><div class="fig"><svg id="cR"></svg></div></div>
   </div>
-  <p class="mute">Dashed lines: warning (amber) and danger (red) limits.</p>
+  <p class="mute">Dashed lines on the vibration and motor temperature charts: warning (amber) and danger (red) limits.</p>
 </section>
 
 <!-- Search -->
@@ -79,7 +91,7 @@
   </form>
   <p class="mute" id="findMsg">Pick a date and time (IST). Readings within 10 minutes are shown, nearest highlighted.</p>
   <div class="scroll"><table id="findTable" hidden>
-    <thead><tr><th>Time</th><th>Vibration (g)</th><th>Motor (°C)</th><th>Room (°C)</th><th>Alert</th></tr></thead>
+    <thead><tr><th>Time</th><th>Vibration (g)</th><th>Motor (°C)</th><th>Ambient (°C)</th><th>Rise (°C)</th><th>Alert</th></tr></thead>
     <tbody></tbody>
   </table></div>
 </section>

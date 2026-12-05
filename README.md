@@ -6,8 +6,8 @@ A single-page web dashboard for monitoring a single-needle lock-stitch (SNLS) se
 
 ## Features
 
-- **Live reading**: latest vibration (RMS, g) and motor temperature (°C) with a Normal / Warning / Danger / Sensor fault status. Refreshes every 20 s.
-- **Recent readings**: line charts of the past 20, 50 or 100 uploads, with warning and danger limits drawn in.
+- **Live reading**: latest vibration (RMS, g), motor temperature, ambient temperature and motor temperature rise above ambient (°C), with a Normal / Warning / Danger / Sensor fault status. Refreshes every 20 s.
+- **Recent readings**: line charts of all four measurements for the past 20, 50 or 100 uploads, with warning and danger limits drawn in on the vibration and motor temperature charts.
 - **Find a reading**: pick a date and time (IST) to list every reading within ±10 minutes, nearest one highlighted.
 - **Warnings and dangers by week**: daily counts of warning and danger uploads for any of the last 26 weeks.
 
@@ -15,10 +15,11 @@ A single-page web dashboard for monitoring a single-needle lock-stitch (SNLS) se
 
 | Field  | Meaning                    | Unit |
 |--------|----------------------------|------|
-| field1 | Room temperature           | °C   |
+| field1 | Ambient (room) temperature | °C   |
 | field3 | Motor temperature          | °C   |
 | field4 | Vibration (RMS)            | g    |
 | field6 | Alert state: 0 Normal, 1 Warning, 2 Danger, 3 Sensor fault | - |
+| field7 | Motor temperature rise above ambient | °C |
 
 ### Thresholds
 

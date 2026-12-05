@@ -41,9 +41,11 @@ async function loadLive(){
 function renderLive(){
   const last = feeds[feeds.length-1];
   if (!last){ $('updated').textContent = 'Channel has no data yet'; return; }
-  const t = new Date(last.created_at), v = num(last.field4), m = num(last.field3), a = num(last.field6);
+  const t = new Date(last.created_at), v = num(last.field4), m = num(last.field3), a = num(last.field6), am = num(last.field1), ri = num(last.field7);
   $('vib').firstChild.textContent = v == null ? '-' : v.toFixed(3);
   $('tmp').firstChild.textContent = m == null ? '-' : m.toFixed(1);
+  $('amb').firstChild.textContent = am == null ? '-' : am.toFixed(1);
+  $('rise').firstChild.textContent = ri == null ? '-' : ri.toFixed(1);
   const ageS = (Date.now() - t) / 1000;
   const st = $('status');
   if (ageS > 90){ st.className = 'label sx'; st.lastChild.textContent = 'No recent data'; }
@@ -56,8 +58,8 @@ function lineChart(svg, pts, lim, dec){
   if (!W || !pts.length){ svg.innerHTML = `<text x="10" y="24" fill="#666" font-size="14">No readings</text>`; return; }
   const L = 48, R = 12, T = 10, B = 26;
   const vals = pts.map(p => p.v);
-  let lo = Math.min(...vals, lim[0]), hi = Math.max(...vals, lim[1]);
-  const padY = (hi - lo) * 0.08 || 1; lo = Math.max(0, lo - padY); hi += padY;
+  let lo = Math.min(...vals, ...lim), hi = Math.max(...vals, ...lim);
+  const padY = (hi - lo) * 0.08 || 1; lo = lo >= 0 ? Math.max(0, lo - padY) : lo - padY; hi += padY;
   const x = i => L + (pts.length === 1 ? 0 : i * (W - L - R) / (pts.length - 1));
   const y = v => T + (hi - v) * (H - T - B) / (hi - lo);
   let g = '';
@@ -70,7 +72,7 @@ function lineChart(svg, pts, lim, dec){
   pts.forEach((p,i) => { if (i % step === 0 || i === pts.length-1) g += `<text x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#666">${hms(p.t).slice(0,5)}</text>`; });
   const d = pts.map((p,i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
   g += `<path d="${d}" fill="none" stroke="#000" stroke-width="1.6"/>`;
-  pts.forEach((p,i) => { const c = p.v >= lim[1] ? '#c62828' : p.v >= lim[0] ? '#b26b00' : null; if (c) g += `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="3.5" fill="${c}"/>`; });
+  pts.forEach((p,i) => { const c = !lim.length ? null : p.v >= lim[1] ? '#c62828' : p.v >= lim[0] ? '#b26b00' : null; if (c) g += `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="3.5" fill="${c}"/>`; });
   svg.innerHTML = g;
 }
 
@@ -81,8 +83,10 @@ function series(field){
 function drawCharts(){
   lineChart($('cV'), series('field4'), LIM.vib, 3);
   lineChart($('cT'), series('field3'), LIM.tmp, 1);
+  lineChart($('cA'), series('field1'), [], 1);
+  lineChart($('cR'), series('field7'), [], 1);
 }
-const ro = new ResizeObserver(drawCharts); ro.observe($('cV')); ro.observe($('cT'));
+const ro = new ResizeObserver(drawCharts); ro.observe($('cV')); ['cT','cA','cR'].forEach(id => ro.observe($(id)));
 $('count').addEventListener('change', drawCharts);
 
 /* ---------- search ---------- */
@@ -102,8 +106,8 @@ $('findForm').addEventListener('submit', async e => {
     rows.forEach((r,i) => {
       const tr = body.insertRow(); if (i === best) tr.className = 'hit';
       const t = new Date(r.created_at), s = STATE[num(r.field6)];
-      [hms(t), fmt(r.field4,3), fmt(r.field3,1), fmt(r.field1,1), s ? s[0] : '-'].forEach((v,k) => {
-        const td = tr.insertCell(); td.textContent = v; if (k && k < 4) td.className = 'n';
+      [hms(t), fmt(r.field4,3), fmt(r.field3,1), fmt(r.field1,1), fmt(r.field7,1), s ? s[0] : '-'].forEach((v,k) => {
+        const td = tr.insertCell(); td.textContent = v; if (k && k < 5) td.className = 'n';
       });
     });
     tb.hidden = false;

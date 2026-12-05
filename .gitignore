@@ -9,3 +9,6 @@ desktop.ini
 .env
 *.local
 secrets*
+
+# Local tool settings
+.claude/
