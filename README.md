@@ -4,8 +4,6 @@ A single-page web dashboard for monitoring a single-needle lock-stitch (SNLS) se
 
 **Live dashboard:** https://nupurbhartibft.github.io/snls-machine-monitor/
 
-No build step, no server, no dependencies: plain HTML, CSS and JavaScript.
-
 ## Features
 
 - **Live reading**: latest vibration (RMS, g) and motor temperature (°C) with a Normal / Warning / Danger / Sensor fault status. Refreshes every 20 s.
@@ -22,16 +20,12 @@ No build step, no server, no dependencies: plain HTML, CSS and JavaScript.
 | field4 | Vibration (RMS)            | g    |
 | field6 | Alert state: 0 Normal, 1 Warning, 2 Danger, 3 Sensor fault | - |
 
-The device is expected to upload once every 20 seconds. The status shows "No recent data" if the latest upload is older than 90 seconds.
-
 ### Thresholds
 
 | Measurement       | Warning  | Danger   |
 |-------------------|----------|----------|
 | Vibration (RMS)   | 0.108 g  | 0.138 g  |
 | Motor temperature | 46.0 °C  | 51.0 °C  |
-
-These are set in `js/app.js` (`LIM`) and shown as text in `index.html`. Change both if you adjust them.
 
 ## Usage
 
@@ -40,8 +34,6 @@ These are set in `js/app.js` (`LIM`) and shown as text in `index.html`. Change b
 3. Click **Connect**.
 
 The channel ID and read key are saved only in your browser's `localStorage`. They are **not** stored in this repository.
-
-> **Note on keys:** only ever enter a ThingSpeak *Read* API key here, never a *Write* key. The read key is sent from the browser in request URLs, so anyone using the page on a shared computer could see it.
 
 ## Project structure
 
