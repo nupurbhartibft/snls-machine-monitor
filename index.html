@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNLS Machine Monitoring System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>SNLS Machine Monitoring System</h1>
+    <div class="mute">JUKI DDL-5530N · data from ThingSpeak</div>
+  </div>
+  <div class="row">
+    <span class="mute" id="updated">Not connected</span>
+    <a class="btn" id="tsLink" href="https://thingspeak.mathworks.com/" target="_blank" rel="noopener" hidden>Open on ThingSpeak ↗</a>
+  </div>
+</header>
+
+<!-- Settings -->
+<section id="setup">
+  <details id="setBox">
+    <summary>Channel settings</summary>
+    <form id="setForm" class="row" style="margin-top:12px">
+      <input id="chan" placeholder="Channel ID" inputmode="numeric" aria-label="Channel ID">
+      <input id="key" placeholder="Read API key (blank if public)" aria-label="Read API key" style="flex:1 1 240px">
+      <button type="submit">Connect</button>
+    </form>  </details>
+</section>
+
+<!-- Live -->
+<section>
+  <div class="row" style="justify-content:space-between;margin-bottom:14px">
+    <h2 style="margin:0">Live reading</h2>
+    <span id="status" class="label sx"><i></i>No data</span>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="mute">Vibration (RMS)</div>
+      <div class="big" id="vib">-<small> g</small></div>
+      <div class="mute">Warning 0.108 g · Danger 0.138 g</div>
+    </div>
+    <div class="card">
+      <div class="mute">Motor temperature</div>
+      <div class="big" id="tmp">-<small> °C</small></div>
+      <div class="mute">Warning 46.0 °C · Danger 51.0 °C</div>
+    </div>
+  </div>
+</section>
+
+<!-- History -->
+<section>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <h2 style="margin:0">Recent readings</h2>
+    <label class="row mute">Show
+      <select id="count">
+        <option value="20">Past 20</option>
+        <option value="50">Past 50</option>
+        <option value="100">Past 100</option>
+      </select>
+    </label>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="mute">Vibration (g)</div><div class="fig"><svg id="cV"></svg></div></div>
+    <div class="card"><div class="mute">Motor temperature (°C)</div><div class="fig"><svg id="cT"></svg></div></div>
+  </div>
+  <p class="mute">Dashed lines: warning (amber) and danger (red) limits.</p>
+</section>
+
+<!-- Search -->
+<section>
+  <h2>Find a reading</h2>
+  <form id="findForm" class="row">
+    <input type="datetime-local" id="when" step="1" aria-label="Date and time">
+    <button type="submit">Search</button>
+  </form>
+  <p class="mute" id="findMsg">Pick a date and time (IST). Readings within 10 minutes are shown, nearest highlighted.</p>
+  <div class="scroll"><table id="findTable" hidden>
+    <thead><tr><th>Time</th><th>Vibration (g)</th><th>Motor (°C)</th><th>Room (°C)</th><th>Alert</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<!-- Weekly -->
+<section>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <h2 style="margin:0">Warnings and dangers by week</h2>
+    <div class="row">
+      <button class="ghost" id="prevW" aria-label="Previous week">‹</button>
+      <select id="week" aria-label="Week"></select>
+      <button class="ghost" id="nextW" aria-label="Next week">›</button>
+    </div>
+  </div>
+  <div style="margin-bottom:10px"><span class="key"><b style="background:var(--warn)"></b>Warning</span><span class="key"><b style="background:var(--danger)"></b>Danger</span><span class="mute" id="weekTotal"></span></div>
+  <div class="bars" id="bars"><div class="mute">Connect a channel to see this week.</div></div>
+  <p class="mute">Counts are uploads at each level (one upload = 20 s).</p>
+</section>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
