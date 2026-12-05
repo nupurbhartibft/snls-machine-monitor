@@ -36,6 +36,10 @@ A single-page web dashboard for monitoring a single-needle lock-stitch (SNLS) se
 
 The channel ID and read key are saved only in your browser's `localStorage`. They are **not** stored in this repository.
 
+## Updating the site
+
+After changing `css/style.css` or `js/app.js`, raise the `?v=` number on their links in `index.html` (for example `?v=2` to `?v=3`). Otherwise phones and browsers may keep running the old cached files.
+
 ## Project structure
 
 ```
